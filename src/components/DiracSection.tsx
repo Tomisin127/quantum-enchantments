@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import diracPortrait from "@/assets/dirac-portrait.jpg";
-import QuantumVisualizerV2 from "./QuantumVisualizerV2";
+import QuantumVisualizerCompact from "./QuantumVisualizerCompact";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -98,8 +98,10 @@ const DiracSection = () => {
         </div>
       </div>
 
-      {/* Quantum Visualizer Section - Full Screen Immersive */}
-      <QuantumVisualizerV2 />
+      {/* Quantum Visualizer Section - Compact Bounded */}
+      <div className="max-w-7xl mx-auto px-6 mt-12">
+        <QuantumVisualizerCompact />
+      </div>
     </section>
   );
 };
