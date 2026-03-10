@@ -54,15 +54,30 @@ export class QuantumAudioGenerator {
   play() {
     // Resume audio context if suspended (required for user interaction)
     if (this.audioContext.state === "suspended") {
-      this.audioContext.resume().catch((err) => {
-        console.log("[v0] Audio context resume failed:", err);
+      this.audioContext.resume().then(() => {
+        console.log("[v0] Audio context resumed");
+      }).catch((err) => {
+        console.error("[v0] Audio context resume failed:", err);
       });
     }
 
-    // Fade in smoothly
+    // Immediately start oscillators if not running
     const now = this.audioContext.currentTime;
+    this.oscillators.forEach((osc) => {
+      try {
+        // Check if oscillator is still running by checking its state
+        if (osc.onended === null) {
+          osc.start(now);
+        }
+      } catch (e) {
+        // Already started
+      }
+    });
+
+    // Fade in smoothly
     this.masterGain.gain.setTargetAtTime(0.15, now, 0.1);
     this.isPlaying = true;
+    console.log("[v0] Audio playback started");
   }
 
   // Stop the audio
