@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import diracPortrait from "@/assets/dirac-portrait.jpg";
-import QuantumVisualizer from "./QuantumVisualizer";
+import QuantumVisualizerV2 from "./QuantumVisualizerV2";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -98,27 +98,8 @@ const DiracSection = () => {
         </div>
       </div>
 
-      {/* Quantum Visualizer Section */}
-      <div className="max-w-7xl mx-auto mt-24 px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="mb-8"
-        >
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            <span className="text-accent text-glow-gold">Dirac</span> Quantum Visualizer
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
-            Explore quantum states in an interactive 3D visualization. Enter Dirac notation 
-            to watch your quantum state come alive on the Bloch sphere, complete with 
-            procedural ambient music that evolves with your quantum state.
-          </p>
-        </motion.div>
-        
-        <QuantumVisualizer />
-      </div>
+      {/* Quantum Visualizer Section - Full Screen Immersive */}
+      <QuantumVisualizerV2 />
     </section>
   );
 };
