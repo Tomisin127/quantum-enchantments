@@ -6,10 +6,10 @@ import {
 } from "@/lib/diracParser";
 import { getAudioGenerator } from "@/lib/quantumAudio";
 import DiracInputField from "./DiracInputField";
-import QuantumEnergyFieldRenderer from "./QuantumEnergyField";
 import { Button } from "@/components/ui/button";
 import { Volume2, VolumeX, Info, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import QuantumWaveVisualization from "./QuantumWaveVisualization";
 
 const DEFAULT_STATE: QuantumState = {
   amplitude0: { real: 1, imag: 0 },
@@ -86,16 +86,16 @@ const QuantumVisualizerCompact = memo(
         </div>
 
         {/* Main container - bounded size */}
-        <div className="relative rounded-2xl overflow-hidden border border-border bg-card/50 backdrop-blur-sm">
-          {/* 3D Visualization - Bounded height */}
-          <div className="relative h-96 w-full">
-            <QuantumEnergyFieldRenderer
+        <div className="relative rounded-2xl overflow-hidden border border-border bg-gradient-to-b from-slate-950 via-blue-900/20 to-slate-950 backdrop-blur-sm">
+          {/* 3D Visualization - Bounded height with proper canvas sizing */}
+          <div className="relative w-full" style={{ height: "380px" }}>
+            <QuantumWaveVisualization
               state={currentState}
               isAnimating={true}
             />
 
             {/* Gradient overlay on edges */}
-            <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/20 to-transparent" />
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/30 to-transparent" />
           </div>
 
           {/* Control panel below visualization */}
