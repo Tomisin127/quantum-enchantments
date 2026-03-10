@@ -9,7 +9,7 @@ import DiracInputField from "./DiracInputField";
 import { Button } from "@/components/ui/button";
 import { Volume2, VolumeX, Info, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import QuantumWaveVisualization from "./QuantumWaveVisualization";
+import BlochSphereRenderer from "./BlochSphereRenderer";
 
 const DEFAULT_STATE: QuantumState = {
   amplitude0: { real: 1, imag: 0 },
@@ -88,8 +88,8 @@ const QuantumVisualizerCompact = memo(
         {/* Main container - bounded size */}
         <div className="relative rounded-2xl overflow-hidden border border-border bg-gradient-to-b from-slate-950 via-blue-900/20 to-slate-950 backdrop-blur-sm">
           {/* 3D Visualization - Bounded height with proper canvas sizing */}
-          <div className="relative w-full" style={{ height: "380px" }}>
-            <QuantumWaveVisualization
+          <div className="relative w-full" style={{ height: "400px" }}>
+            <BlochSphereRenderer
               state={currentState}
               isAnimating={true}
             />
